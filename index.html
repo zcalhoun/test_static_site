@@ -1,0 +1,185 @@
+<!--
+Academic Website — Single-file starter
+Instructions:
+1) Save this file as `index.html` and open in a browser to preview.
+2) Edit the placeholder text (NAME, AFFILIATION, BIO, PUBLICATIONS, COURSES) to your content.
+3) To deploy: create a GitHub repo named <your-username>.github.io, push this file as index.html and enable GitHub Pages, or use any static host (Netlify, Vercel, Surge).
+4) Optional: Replace the simple CSS with Tailwind or your preferred framework. Add Google Scholar, ORCID, or social links where indicated.
+
+What this includes:
+- Semantic HTML structure: header, hero, about, research, publications, teaching, contact, footer
+- Responsive CSS (mobile-first) and a small JS snippet for the mobile menu
+- Accessible elements (landmarks, aria labels) and print-friendly tweaks
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>NAME — Academic Homepage</title>
+  <meta name="description" content="Academic homepage for NAME, AFFILIATION — research, publications, teaching, contact">
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--muted:#9aa4b2;--accent:#7dd3fc;--glass:rgba(255,255,255,0.03)}
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(180deg,#071025 0%, #0f1724 100%);color:#e6eef6}
+    a{color:var(--accent);text-decoration:none}
+    .container{max-width:980px;margin:0 auto;padding:28px}
+
+    header{display:flex;align-items:center;justify-content:space-between;padding:8px 0}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:48px;height:48px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#60a5fa);display:flex;align-items:center;justify-content:center;color:#042} 
+    nav{display:flex;gap:16px;align-items:center}
+    .cta{padding:8px 12px;border-radius:8px;background:var(--accent);color:#012; font-weight:600}
+
+    .hero{display:grid;grid-template-columns:1fr;gap:18px;padding:28px 0}
+    .hero .title{font-size:28px;margin:0}
+    .hero .subtitle{color:var(--muted);margin:6px 0 0}
+
+    .grid{display:grid;grid-template-columns:1fr;gap:18px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:12px;padding:18px;box-shadow:0 6px 20px rgba(2,6,23,0.6);}
+
+    h2{margin:0 0 8px}
+    p{color:var(--muted);line-height:1.6}
+
+    ul.pub-list{list-style:none;padding:0;margin:0}
+    ul.pub-list li{padding:10px 0;border-top:1px dashed rgba(255,255,255,0.03)}
+    ul.pub-list li:first-child{border-top:none}
+
+    footer{padding:24px 0;color:var(--muted);font-size:14px}
+
+    /* responsive layout */
+    @media(min-width:820px){
+      .hero{grid-template-columns:2fr 1fr;align-items:center}
+      .grid{grid-template-columns:2fr 1fr}
+    }
+
+    /* print tweaks */
+    @media print{body{background:white;color:black} .card{background:white;box-shadow:none} nav, .cta{display:none}}
+
+    /* small mobile menu */
+    .menu-toggle{display:inline-flex;align-items:center;gap:8px;padding:8px;border-radius:8px;background:var(--glass);border:1px solid rgba(255,255,255,0.03)}
+    .mobile-nav{display:none}
+    @media(max-width:819px){nav{display:none}.mobile-nav{display:block;margin-top:8px}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">N</div>
+        <div>
+          <div style="font-weight:700">NAME</div>
+          <div style="font-size:13px;color:var(--muted)">AFFILIATION — Department</div>
+        </div>
+      </div>
+
+      <nav aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#teaching">Teaching</a>
+        <a class="cta" href="#contact">Contact</a>
+      </nav>
+
+      <div class="mobile-controls">
+        <button class="menu-toggle" id="menuBtn" aria-expanded="false">☰ Menu</button>
+      </div>
+    </header>
+
+    <div class="mobile-nav" id="mobileNav" style="display:none">
+      <div class="card">
+        <a href="#about">About</a> • <a href="#research">Research</a> • <a href="#publications">Publications</a> • <a href="#teaching">Teaching</a>
+      </div>
+    </div>
+
+    <main>
+      <section class="hero">
+        <div class="card">
+          <h1 class="title">NAME — Title / Position</h1>
+          <div class="subtitle">Short 1–2 line summary: research area, methods, and current role.</div>
+          <p style="margin-top:12px">Short bio: who you are, what questions you study, and notable affiliations or awards. Keep it concise—this is the intro visitors will read first.</p>
+          <p style="margin-top:12px"><a href="#publications">Selected publications</a> • <a href="#contact">Contact</a> • <a href="/cv.pdf">CV (PDF)</a></p>
+        </div>
+
+        <aside class="card">
+          <h3>Quick Facts</h3>
+          <p style="margin:6px 0"><strong>Location:</strong> City, Country</p>
+          <p style="margin:6px 0"><strong>Email:</strong> <a href="mailto:name@university.edu">name@university.edu</a></p>
+          <p style="margin:6px 0"><strong>Links:</strong> <a href="#">ORCID</a> · <a href="#">Google Scholar</a></p>
+        </aside>
+      </section>
+
+      <section class="grid" style="margin-top:18px">
+        <div class="card" id="about">
+          <h2>About</h2>
+          <p>Longer bio describing research program, past training, collaborators, and interests. You can paste or expand your CV text here. Consider adding a headshot by replacing the logo above with an <code>&lt;img&gt;</code>.</p>
+        </div>
+
+        <div class="card" id="research">
+          <h2>Research</h2>
+          <p>Concise bullets for current projects / labs / themes.</p>
+          <ul>
+            <li>Project A — short description + link</li>
+            <li>Project B — short description + link</li>
+            <li>Project C — short description + link</li>
+          </ul>
+        </div>
+      </section>
+
+      <section style="margin-top:18px">
+        <div class="card" id="publications">
+          <h2>Selected Publications</h2>
+          <ul class="pub-list">
+            <li>
+              <strong>LastName, A.</strong> (2025). Title of paper. <em>Journal Name</em>. <a href="#">PDF</a> · <a href="#">DOI</a>
+            </li>
+            <li>
+              <strong>LastName, A.</strong> (2024). Title of paper. <em>Conference/Journal</em>. <a href="#">PDF</a>
+            </li>
+            <li>
+              <strong>LastName, A.</strong> (2023). Title of preprint. <a href="#">arXiv</a>
+            </li>
+          </ul>
+          <p style="margin-top:12px;color:var(--muted)">For a full list of publications, link to a single BibTeX, ORCID page, or an external publications page.</p>
+        </div>
+      </section>
+
+      <section style="margin-top:18px" class="grid">
+        <div class="card" id="teaching">
+          <h2>Teaching</h2>
+          <p>Courses taught (semester, year) and short descriptions. Include links to course websites, slides, or materials.</p>
+          <ul>
+            <li>Course 1 — Introduction to X (Fall 2025) — link to syllabus</li>
+            <li>Course 2 — Advanced topics in Y (Spring 2024) — slides</li>
+          </ul>
+        </div>
+
+        <div class="card" id="contact">
+          <h2>Contact</h2>
+          <p>If you'd like to get in touch, email me at <a href="mailto:name@university.edu">name@university.edu</a>. You can also include a contact form if you prefer.</p>
+          <p style="margin-top:8px">Booking: link to calendar or instructions for students/postdocs.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>© <strong>NAME</strong> — AFFILIATION • <span style="color:var(--muted)">Last updated: Jan 12, 2026</span></div>
+        <div style="color:var(--muted)">Built with a tiny HTML template — edit freely.</div>
+      </div>
+    </footer>
+  </div>
+
+<script>
+  // Mobile menu toggle
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileNav = document.getElementById('mobileNav');
+  menuBtn.addEventListener('click', ()=>{
+    const open = mobileNav.style.display === 'block';
+    mobileNav.style.display = open ? 'none' : 'block';
+    menuBtn.setAttribute('aria-expanded', String(!open));
+  });
+</script>
+</body>
+</html>
